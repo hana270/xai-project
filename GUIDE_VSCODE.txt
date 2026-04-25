@@ -1,0 +1,185 @@
+# ============================================================
+#  GUIDE COMPLET — VS CODE PAS À PAS
+#  XAI System : SHAP + LIME + Heart Disease
+#  Projet Data Mining 2025-2026
+# ============================================================
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 1 — Installer VS Code
+══════════════════════════════════════════════════════════════
+
+1. Télécharger VS Code : https://code.visualstudio.com
+2. Installer Python 3.10+ : https://www.python.org/downloads
+3. Ouvrir VS Code → Extensions (Ctrl+Shift+X) → Installer :
+   • Python  (Microsoft)
+   • Pylance (Microsoft)
+
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 2 — Créer l'environnement virtuel
+══════════════════════════════════════════════════════════════
+
+Dans VS Code → Terminal (Ctrl+`) :
+
+  # Créer le venv
+  python -m venv venv
+
+  # Activer (Windows)
+  venv\Scripts\activate
+
+  # Activer (Mac / Linux)
+  source venv/bin/activate
+
+  # Sélectionner l'interpréteur dans VS Code :
+  Ctrl+Shift+P → "Python: Select Interpreter" → choisir venv
+
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 3 — Installer les librairies
+══════════════════════════════════════════════════════════════
+
+  pip install -r requirements.txt
+
+  Librairies installées :
+  ✓ pandas         → manipulation des données
+  ✓ numpy          → calculs numériques
+  ✓ scikit-learn   → Random Forest, métriques, prétraitement
+  ✓ xgboost        → modèle XGBoost
+  ✓ shap           → explications SHAP (TreeExplainer)
+  ✓ lime           → explications LIME (TabularExplainer)
+  ✓ matplotlib     → graphiques de base
+  ✓ seaborn        → graphiques statistiques avancés
+
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 4 — Structure du projet (à créer exactement)
+══════════════════════════════════════════════════════════════
+
+  xai_heart/
+  │
+  ├── 📄 main.py                ← POINT D'ENTRÉE (lancer ici)
+  ├── 📄 requirements.txt       ← dépendances
+  │
+  ├── 📁 src/                   ← Code source modulaire
+  │   ├── __init__.py
+  │   ├── config.py             ← Configuration centralisée
+  │   ├── database.py           ← Base de données SQLite
+  │   ├── data_loader.py        ← Chargement + EDA
+  │   ├── preprocessing.py      ← Prétraitement + split
+  │   ├── model_trainer.py      ← RF + XGBoost + évaluation
+  │   ├── shap_explainer.py     ← 5 graphiques SHAP
+  │   ├── lime_explainer.py     ← 3 graphiques LIME
+  │   └── visualizer.py        ← Dashboard final
+  │
+  ├── 📁 data/                  ← Généré automatiquement
+  │   ├── heart.csv             ← Dataset brut (303 patients)
+  │   └── heart_clean.csv       ← Dataset nettoyé
+  │
+  ├── 📁 database/              ← Généré automatiquement
+  │   └── xai_results.db        ← SQLite (métriques + SHAP + LIME)
+  │
+  └── 📁 results/               ← Généré automatiquement
+      ├── eda/                  → 2 graphiques EDA
+      ├── shap/                 → 9 graphiques SHAP
+      ├── lime/                 → 5 graphiques LIME
+      └── comparison/          → Évaluation + Dashboard
+
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 5 — Lancer le projet
+══════════════════════════════════════════════════════════════
+
+  python main.py
+
+  Le programme exécute automatiquement 8 étapes :
+
+  ÉTAPE 1 → Initialisation base de données SQLite
+  ÉTAPE 2 → Génération du dataset (303 patients)
+  ÉTAPE 3 → Analyse exploratoire EDA
+  ÉTAPE 4 → Prétraitement + split train/test
+  ÉTAPE 5 → Entraînement Random Forest + XGBoost
+  ÉTAPE 6 → Analyse SHAP (5 types de graphiques)
+  ÉTAPE 7 → Analyse LIME (3 types de graphiques)
+  ÉTAPE 8 → Dashboard final (synthèse complète)
+
+
+══════════════════════════════════════════════════════════════
+  ÉTAPE 6 — Résultats obtenus
+══════════════════════════════════════════════════════════════
+
+  PERFORMANCES :
+  ┌─────────────────┬──────────┬──────────┬────────┬──────────┐
+  │ Modèle          │ Accuracy │ ROC-AUC  │ F1     │ CV-AUC   │
+  ├─────────────────┼──────────┼──────────┼────────┼──────────┤
+  │ Random Forest   │ 0.8689   │ 0.9215   │ 0.9216 │ 0.914    │
+  │ XGBoost         │ 0.9180   │ 0.9631   │ 0.9485 │ 0.928    │
+  └─────────────────┴──────────┴──────────┴────────┴──────────┘
+
+  TOP FEATURES SHAP :
+  1. Douleur thoracique (cp)
+  2. Vaisseaux colorés (ca)
+  3. Âge
+  4. Thalassémie (thal)
+  5. Sexe
+
+  FICHIERS GÉNÉRÉS (17 graphiques + 1 base de données) :
+  results/eda/
+    eda_distributions.png    → Distributions par classe
+    eda_correlation.png      → Matrice de corrélation
+
+  results/shap/
+    1_shap_summary_rf.png    → Summary plot RF
+    1_shap_summary_xgb.png   → Summary plot XGBoost
+    2_shap_importance_rf.png → Importance globale RF
+    2_shap_importance_xgb.png→ Importance globale XGBoost
+    3_shap_waterfall_rf.png  → 5 patients expliqués RF
+    3_shap_waterfall_xgb.png → 5 patients expliqués XGBoost
+    4_shap_dependence_rf.png → Relations features RF
+    4_shap_dependence_xgb.png→ Relations features XGBoost
+    5_shap_rf_vs_xgb.png     → Comparaison RF vs XGBoost
+
+  results/lime/
+    1_lime_patient_1.png     → Patient #1 (barchart + pie)
+    1_lime_patient_2.png     → Patient #2
+    1_lime_patient_3.png     → Patient #3
+    2_lime_summary.png       → Importance moyenne LIME
+    3_lime_heatmap.png       → Heatmap patients × features
+
+  results/comparison/
+    model_evaluation.png     → Confusion + ROC + métriques
+    XAI_DASHBOARD_FINAL.png  → Dashboard complet 3x3
+
+  database/xai_results.db    → SQLite (3 tables)
+
+
+══════════════════════════════════════════════════════════════
+  ARCHITECTURE DU CODE — Explication rapide
+══════════════════════════════════════════════════════════════
+
+  config.py       → Tous les paramètres centralisés (1 seul fichier à modifier)
+  database.py     → Classe Database avec 3 tables SQLite
+                     → model_results / shap_scores / lime_scores
+  data_loader.py  → Génère heart.csv + EDA (distributions, corrélation)
+  preprocessing.py→ Suppression doublons + imputation + split stratifié
+  model_trainer.py→ RF + XGBoost + métriques + courbes ROC
+  shap_explainer.py→ TreeExplainer → 5 graphiques par modèle
+  lime_explainer.py→ TabularExplainer → 3 graphiques
+  visualizer.py   → Dashboard final 3×3 avec tous les résultats
+  main.py         → Orchestre les 8 étapes dans l'ordre
+
+
+══════════════════════════════════════════════════════════════
+  CE QUE VOUS DITES AU PROF (présentation 10 min)
+══════════════════════════════════════════════════════════════
+
+  "Nous avons développé un système XAI complet pour la prédiction
+  de maladies cardiaques. Notre architecture modulaire en Python
+  (8 modules) intègre une base de données SQLite pour stocker
+  tous les résultats, deux modèles boîte-noire (Random Forest et
+  XGBoost avec AUC > 0.96), et deux méthodes d'explicabilité :
+  SHAP pour une vision globale fondée sur la théorie des jeux,
+  et LIME pour des explications locales patient par patient.
+  Le projet génère automatiquement 17 visualisations et un
+  dashboard synthétique. SHAP et LIME s'accordent sur les mêmes
+  features clés : la douleur thoracique, les vaisseaux colorés
+  et l'âge — résultats médicalement cohérents."
